@@ -1,0 +1,122 @@
+/* Contenedor para centrar el globo dentro de la casilla del tablero */
+.globo-contenedor {
+    position: relative;
+    width: 70px;
+    height: 100px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    cursor: pointer;
+
+    /* Color por defecto del globo (Rojo infantil vibrante) */
+    /* NOTA: Puedes cambiar este color en línea desde React usando: style={{ '--color-globo': '#54a0ff' }} */
+    --color-sombra-globo: rgba(0, 0, 0, 0.15);
+
+    /* Pequeño efecto de flotación constante para que se vea más vivo */
+    animation: flotarSuave 3s ease-in-out infinite;
+}
+
+/* ================================================================== */
+/* EL CUERPO DEL GLOBO (Forma ovalada de huevo invertido)             */
+/* ================================================================== */
+.globo-cuerpo {
+    position: relative;
+    width: 66px;
+    height: 80px;
+    /* El truco de los bordes redondeados asimétricos para la forma de globo */
+    border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+    box-shadow: inset -6px -10px 0px var(--color-sombra-globo),
+        /* Sombra interior para dar volumen */
+        0 6px 12px rgba(0, 0, 0, 0.1);
+    display: flex;
+    justify-content: center;
+}
+
+.globo-cuerpo.rojo {
+    background-color: #FF4757;
+}
+
+.globo-cuerpo.azul {
+    background-color: #1E90FF;
+}
+
+.globo-cuerpo.verde {
+    background-color: #2ED573;
+}
+
+.globo-cuerpo.negro {
+    background-color: #2F3542;
+}
+
+/* El destello brillante en la parte superior izquierda */
+.globo-brillo {
+    position: absolute;
+    top: 10px;
+    left: 12px;
+    width: 14px;
+    height: 22px;
+    background-color: rgba(255, 255, 255, 0.6);
+    /* Color blanco transparente */
+    border-radius: 50%;
+    transform: rotate(25deg);
+    /* Inclinación del reflejo */
+}
+
+/* ================================================================== */
+/* DETALLES DE LA BASE (Nudo e Hilo)                                  */
+/* ================================================================== */
+
+/* El pequeño nudo triangular de abajo */
+.globo-nudo {
+    width: 0;
+    height: 0;
+    margin-top: -2px;
+    /* Se une sutilmente al cuerpo */
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-bottom: 10px solid var(--color-globo);
+    /* El triángulo toma el color del globo */
+    z-index: 2;
+}
+
+/* El hilo blanco colgante */
+.globo-hilo {
+    width: 2px;
+    height: 25px;
+    background-color: #64748b;
+    /* Gris suave para que se distinga bien */
+    border-radius: 1px;
+    margin-top: -1px;
+}
+
+/* ================================================================== */
+/* ANIMACIÓN DE FLOTACIÓN (Efecto infantil realista)                  */
+/* ================================================================== */
+@keyframes flotarSuave {
+    0% {
+        transform: translateY(0px) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-6px) rotate(2deg);
+        /* Se eleva y se inclina a la derecha */
+    }
+
+    100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+}
+
+/* ================================================================== */
+/* EXTRA: ESTILO CUANDO EL GLOBO ES REVENTADO                         */
+/* ================================================================== */
+.globo-contenedor:active .globo-cuerpo {
+    transform: scale(1.2);
+    opacity: 0.8;
+    transition: transform 0.1s ease;
+}
+
+.d-none {
+    display: none;
+}

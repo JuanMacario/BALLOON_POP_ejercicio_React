@@ -1,0 +1,224 @@
+/* ================================================================== */
+/* FONDO OSCURO, TRANSPARENTE Y BORROSO (OVERLAY)                    */
+/* ================================================================== */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(15, 23, 42, 0.4);
+    /* Fondo oscuro muy suave */
+    backdrop-filter: blur(8px);
+    /* <--- ¡ESTO HACE EL EFECTO BORROSO EN EL FONDO! */
+    -webkit-backdrop-filter: blur(8px);
+    /* Soporte para Safari */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    /* Asegura que se dibuje por encima de todo el juego */
+}
+
+/* ================================================================== */
+/* VENTANA PRINCIPAL DEL MODAL (ESTILO INFANTIL)                      */
+/* ================================================================== */
+.modal-ventana {
+    background: #ffffff;
+    border: 8px solid #fbbf24;
+    /* Borde grueso amarillo brillante tipo juguete */
+    border-radius: 40px;
+    /* Súper redondo */
+    width: 90%;
+    max-width: 550px;
+    padding: 30px;
+    box-shadow: 0 16px 0 #d97706,
+        /* Sombra 3D dorada abajo */
+        0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    text-align: center;
+    animation: saltito 0.4s ease-out;
+    /* Animación juguetona de entrada */
+}
+
+/* Animación de entrada para que "rebote" al aparecer */
+@keyframes saltito {
+    0% {
+        transform: scale(0.7);
+    }
+
+    70% {
+        transform: scale(1.05);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* ================================================================== */
+/* DETALLES DE CABECERA Y TEXTOS                                      */
+/* ================================================================== */
+.modal-titulo {
+    font-size: 1.5rem;
+    color: #64748b;
+    margin: 0;
+    letter-spacing: 2px;
+}
+
+.modal-logo {
+    font-size: 3rem;
+    color: #f43f5e;
+    /* Rosa/rojo muy vivo */
+    margin: 5px 0 25px 0;
+    text-shadow: 3px 3px 0px #fecdd3;
+    /* Sombra sólida detrás de las letras */
+}
+
+.modal-seccion {
+    margin-bottom: 25px;
+}
+
+/* Etiqueta del input */
+.modal-label {
+    display: block;
+    font-size: 1.3rem;
+    color: #1e293b;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+/* Input para escribir el nombre */
+.modal-input {
+    width: 100%;
+    max-width: 350px;
+    padding: 12px 20px;
+    font-size: 1.2rem;
+    border: 4px solid #cbd5e1;
+    border-radius: 20px;
+    outline: none;
+    text-align: center;
+    background-color: #f8fafc;
+    color: #0f172a;
+    transition: border-color 0.2s ease;
+}
+
+.modal-input:focus {
+    border-color: #3b82f6;
+    /* Se ilumina en azul al seleccionarlo */
+    background-color: #fff;
+}
+
+/* Caja de Instrucciones */
+.instrucciones {
+    background-color: #eff6ff;
+    border-radius: 20px;
+    padding: 15px;
+    border: 2px dashed #bfdbfe;
+}
+
+.instrucciones h3 {
+    margin-top: 0;
+    color: #1d4ed8;
+    font-size: 1.1rem;
+}
+
+.instrucciones p {
+    font-size: 0.95rem;
+    color: #1e293b;
+    margin: 0;
+    line-height: 1.4;
+}
+
+/* ================================================================== */
+/* TABLA DE GLOBOS (LEYENDA DE PUNTOS)                                */
+/* ================================================================== */
+.leyenda-titulo {
+    margin: 0 0 12px 0;
+    color: #475569;
+    font-size: 1.1rem;
+}
+
+.leyenda-globos-grid {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.leyenda-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #f1f5f9;
+    padding: 10px;
+    border-radius: 16px;
+    width: 90px;
+}
+
+/* Contenedor donde renderizarás el componente Globo real más adelante */
+.globo-mini-contenedor {
+    width: 50px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 5px;
+}
+
+/* Circulitos placeholders de colores para simular los globos por ahora */
+.globo-placeholder {
+    width: 30px;
+    height: 38px;
+    border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+    /* Forma ovalada de globo */
+    display: inline-block;
+}
+
+.globo-placeholder.rojo {
+    background-color: #ff4757;
+}
+
+.globo-placeholder.azul {
+    background-color: #54a0ff;
+}
+
+.globo-placeholder.verde {
+    background-color: #06ff02;
+}
+
+.globo-placeholder.negro {
+    background-color: #000000;
+}
+
+.globo-puntos {
+    font-size: 0.85rem;
+    font-weight: bold;
+    color: #334155;
+}
+
+/* ================================================================== */
+/* BOTÓN GIGANTE "A JUGAR"                                            */
+/* ================================================================== */
+.boton-iniciar {
+    background: linear-gradient(135deg, #4ade80 0%, #22c55e 100%);
+    /* Degradado verde */
+    color: #ffffff;
+    border: none;
+    padding: 16px 40px;
+    font-size: 1.6rem;
+    font-weight: bold;
+    border-radius: 24px;
+    cursor: pointer;
+    box-shadow: 0 8px 0 #15803d,
+        /* Sombra inferior gruesa */
+        0 12px 20px rgba(34, 197, 94, 0.3);
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+    width: 100%;
+    max-width: 300px;
+}
+
+/* Efecto de presionar el botón de juguete */
+.boton-iniciar:active {
+    transform: translateY(4px);
+    box-shadow: 0 4px 0 #15803d,
+        0 6px 10px rgba(34, 197, 94, 0.3);
+}

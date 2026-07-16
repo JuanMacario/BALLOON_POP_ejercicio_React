@@ -1,0 +1,42 @@
+/* Contenedor externo (Mantiene su estilo 3D de juguete verde manzana) */
+.juego-contenedor-externo {
+    background-color: #e0f2fe;
+    /* Azul cielo muy suave */
+    border: 8px solid #4ade80;
+    /* Borde grueso verde */
+    border-radius: 32px;
+    padding: 24px;
+    /* Un poco más de espacio interno */
+    box-shadow: 0 12px 0 #22c55e;
+    /* Sombra sólida abajo */
+    width: 100%;
+    max-width: 680px;
+    /* Reducimos ligeramente el ancho máximo para que quede compacto */
+    margin: 0 auto;
+}
+
+/* El tablero usando CSS Grid rediseñado para 4x3 */
+.tablero-juego {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    /* 4 columnas de igual tamaño */
+    grid-template-rows: repeat(3, 120px);
+    /* 3 filas más altas (120px) para globos grandes */
+    gap: 16px;
+    /* Más espacio entre casillas para que no se amontonen */
+    background-color: #f0fdf4;
+    border-radius: 20px;
+    padding: 16px;
+}
+
+/* ================================================================== */
+/* CUADROS TEMPORALES (Líneas guía para colocar los globos)           */
+/* ================================================================== */
+.casilla-temporal {
+    /* background-color: rgba(255, 255, 255, 0.6);
+    border: 3px dashed #bbf7d0;
+    border-radius: 20px; */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}

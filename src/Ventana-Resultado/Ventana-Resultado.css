@@ -1,0 +1,199 @@
+/* ================================================================== */
+/* FONDO BORROSO (Mismo estilo que la pantalla de inicio)              */
+/* ================================================================== */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(15, 23, 42, 0.4);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+}
+
+/* ================================================================== */
+/* VENTANA DE RESULTADOS (Color morado/mágico de victoria)            */
+/* ================================================================== */
+.modal-ventana-resultados {
+    background: #ffffff;
+    border: 8px solid #a855f7;
+    /* Borde grueso morado para un toque mágico */
+    border-radius: 40px;
+    width: 90%;
+    max-width: 550px;
+    padding: 30px;
+    box-shadow: 0 16px 0 #7e22ce,
+        /* Sombra 3D morada abajo */
+        0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    text-align: center;
+    animation: reboteEntrada 0.4s ease-out;
+}
+
+@keyframes reboteEntrada {
+    0% {
+        transform: scale(0.7);
+    }
+
+    70% {
+        transform: scale(1.05);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* ================================================================== */
+/* CABECERA DE LA VICTORIA                                            */
+/* ================================================================== */
+.icono-corona {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: 5px;
+    filter: drop-shadow(0 4px 0 rgba(0, 0, 0, 0.1));
+}
+
+.resultados-titulo {
+    font-size: 2.5rem;
+    color: #a855f7;
+    margin: 0;
+    text-shadow: 2px 2px 0px #f3e8ff;
+}
+
+.resultados-subtitulo {
+    font-size: 1.4rem;
+    color: #475569;
+    margin: 5px 0 20px 0;
+}
+
+.nombre-jugador {
+    color: #ec4899;
+    /* Nombre en rosa brillante para destacar */
+    font-weight: 900;
+}
+
+/* ================================================================== */
+/* CAJA DE MENSAJE MOTIVACIONAL                                       */
+/* ================================================================== */
+.resultados-mensaje-caja {
+    background-color: #faf5ff;
+    border: 2px dashed #e9d5ff;
+    border-radius: 20px;
+    padding: 12px 20px;
+    margin-bottom: 25px;
+}
+
+.resultados-mensaje {
+    font-size: 1.1rem;
+    color: #6b21a8;
+    margin: 0;
+    font-weight: bold;
+}
+
+/* ================================================================== */
+/* GRID DE TARJETAS DE ESTADÍSTICAS                                   */
+/* ================================================================== */
+.resultados-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    /* Dos columnas */
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+/* Estilo general de cada tarjeta */
+.tarjeta-stat {
+    background-color: #f8fafc;
+    border: 3px solid #e2e8f0;
+    border-radius: 24px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 0 #cbd5e1;
+}
+
+.stat-icono {
+    font-size: 2rem;
+    margin-bottom: 4px;
+}
+
+.stat-etiqueta {
+    font-size: 0.7rem;
+    color: #64748b;
+    font-weight: bold;
+}
+
+.stat-valor {
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: #1e293b;
+}
+
+/* Tarjeta Destacada: Puntos (Es el doble de ancha y más grande) */
+.tarjeta-stat.destacado {
+    grid-column: span 2;
+    /* Ocupa las dos columnas */
+    background: linear-gradient(135deg, #fef3c7 0%, #fffbeb 100%);
+    border-color: #f59e0b;
+    box-shadow: 0 6px 0 #d97706;
+}
+
+.tarjeta-stat.destacado .stat-valor {
+    font-size: 2.2rem;
+    color: #b45309;
+}
+
+/* Tarjeta Globos Positivos (Verde) */
+.tarjeta-stat.positivo {
+    background: linear-gradient(135deg, #f0fdf4 0%, #ffffff 100%);
+    border-color: #4ade80;
+    box-shadow: 0 6px 0 #22c55e;
+}
+
+.tarjeta-stat.positivo .stat-valor {
+    color: #15803d;
+}
+
+/* Tarjeta Globos Negros (Gris/Rojo peligro) */
+.tarjeta-stat.negativo {
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    border-color: #ef4444;
+    box-shadow: 0 6px 0 #b91c1c;
+}
+
+.tarjeta-stat.negativo .stat-valor {
+    color: #b91c1c;
+}
+
+/* ================================================================== */
+/* BOTÓN VOLVER A JUGAR                                               */
+/* ================================================================== */
+.boton-reiniciar {
+    background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+    /* Azul brillante */
+    color: #ffffff;
+    border: none;
+    padding: 16px 40px;
+    font-size: 1.5rem;
+    font-weight: bold;
+    border-radius: 24px;
+    cursor: pointer;
+    box-shadow: 0 8px 0 #1e40af,
+        0 12px 20px rgba(59, 130, 246, 0.3);
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+    width: 100%;
+    max-width: 320px;
+}
+
+.boton-reiniciar:active {
+    transform: translateY(4px);
+    box-shadow: 0 4px 0 #1e40af,
+        0 6px 10px rgba(59, 130, 246, 0.3);
+}

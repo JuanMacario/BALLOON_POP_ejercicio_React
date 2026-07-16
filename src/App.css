@@ -1,0 +1,204 @@
+/* ================================================================== */
+/* RESETEO TOTAL PARA EVITAR OVERFLOW EN X                            */
+/* ================================================================== */
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow-x: hidden;
+    /* Corta radicalmente cualquier desborde lateral */
+}
+
+/* Contenedor principal (Se vuelve la referencia absoluta para las nubes) */
+.fondo-juego-contenedor {
+    background: linear-gradient(180deg, #a5f3fc 0%, #e0f2fe 100%);
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    /* Centra todo verticalmente */
+    padding: 20px;
+    position: relative;
+    /* Clave para que las nubes se posicionen respecto a este contenedor */
+    overflow: hidden;
+    /* Bloquea desbordes internos */
+    font-family: 'Arial Rounded MT Bold', 'Fredoka', sans-serif;
+}
+
+/* ================================================================== */
+/* DISEÑO DEL TÍTULO                                                  */
+/* ================================================================== */
+.titulo-principal {
+    font-size: 4rem;
+    margin: 0 0 20px 0;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    transform: rotate(-2deg);
+    filter: drop-shadow(0 6px 0 #1e3a8a);
+    z-index: 10;
+}
+
+.letra-pop {
+    color: #ff4757;
+    text-shadow:
+        -2px -2px 0 #fff,
+        2px -2px 0 #fff,
+        -2px 2px 0 #fff,
+        2px 2px 0 #fff;
+    padding: 0 4px;
+}
+
+.letra-pop.destacado {
+    color: #ffd32a;
+}
+
+.espacio {
+    width: 15px;
+}
+
+/* ================================================================== */
+/* NUEVA DISTRIBUCIÓN HORIZONTAL (Marcadores laterales + Tablero)     */
+/* ================================================================== */
+.seccion-central-juego {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    /* Distancia entre marcadores y el tablero */
+    width: 100%;
+    max-width: 1200px;
+    z-index: 10;
+}
+
+/* Los marcadores ahora tienen forma de capsula vertical para los lados */
+.marcador-bloque {
+    display: flex;
+    flex-direction: column;
+    /* Icono arriba, textos abajo */
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%);
+    border-radius: 24px;
+    padding: 20px 15px;
+    width: 120px;
+    height: 160px;
+    box-shadow: 0 8px 0 #cbd5e1;
+    text-align: center;
+}
+
+.marcador-bloque.puntaje {
+    border: 4px solid #f59e0b;
+}
+
+.marcador-bloque.tiempo {
+    border: 4px solid #3b82f6;
+}
+
+.marcador-icono {
+    font-size: 2.5rem;
+    margin-bottom: 8px;
+}
+
+.marcador-texto {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.marcador-etiqueta {
+    font-size: 0.7rem;
+    color: #64748b;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+.marcador-valor {
+    font-size: 1.6rem;
+    font-weight: 900;
+    color: #1e293b;
+    margin-top: 4px;
+}
+
+/* Contenedor del tablero de juego */
+.zona-juego {
+    flex-grow: 1;
+    max-width: 750px;
+}
+
+/* ================================================================== */
+/* NUBES DETRÁS DEL ESCENARIO (Fijas a los laterales de la pantalla)  */
+/* ================================================================== */
+.nube {
+    position: absolute;
+    /* Vuelven a ser absolutas para flotar libremente */
+    background-color: #ffffff;
+    border-radius: 100px;
+    opacity: 0.75;
+    z-index: 1;
+    /* Quedan al fondo */
+}
+
+/* Los círculos que les dan la forma redondita */
+.nube::before,
+.nube::after {
+    content: '';
+    position: absolute;
+    background-color: #ffffff;
+    border-radius: 50%;
+}
+
+/* Nube flotando a la izquierda de la pantalla */
+.nube-izquierda {
+    width: 180px;
+    height: 60px;
+    top: 40%;
+    /* Centrada a los lados */
+    left: 100px;
+    /* Sale ligeramente de la pantalla para un efecto natural */
+}
+
+.nube-izquierda::before {
+    width: 80px;
+    height: 80px;
+    top: -40px;
+    left: 25px;
+}
+
+.nube-izquierda::after {
+    width: 60px;
+    height: 60px;
+    top: -25px;
+    right: 25px;
+}
+
+/* Nube flotando a la derecha de la pantalla */
+.nube-derecha {
+    width: 220px;
+    height: 70px;
+    top: 30%;
+    /* Ligeramente más arriba que la izquierda */
+    right: 100px;
+}
+
+.nube-derecha::before {
+    width: 100px;
+    height: 100px;
+    top: -50px;
+    left: 30px;
+}
+
+.nube-derecha::after {
+    width: 80px;
+    height: 80px;
+    top: -30px;
+    right: 30px;
+}
