@@ -11,12 +11,9 @@ Pequeño prooyecto de un juego para niños que consiste en explotar globos, los 
 
 ## 🚀 Instrucciones para Ejecutar el Proyecto
 
-Sigue estos pasos para levantar el proyecto en tu entorno local:
+Para ver un demo del proyecto puedes entrar en este link y probarlo.
 
-1. **Clonar el repositorio:**
-   ```bash
-   git clone [https://github.com/tu-usuario/tu-repositorio.git](https://github.com/tu-usuario/tu-repositorio.git)
-
+https://juanmacario.github.io/BALLOON_POP_ejercicio_React/
 
 ## Conceptos de React utilizados 
 
