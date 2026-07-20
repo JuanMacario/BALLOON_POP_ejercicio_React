@@ -73,7 +73,7 @@ function JuegoProvider({ children }) {
             contador--
             setTiempo(contador)
 
-            if (contador == -1) {
+            if (contador == 0) {
                 clearInterval(temporizador)
                 console.log("juegoTermiando")
                 finalizarJuego()
