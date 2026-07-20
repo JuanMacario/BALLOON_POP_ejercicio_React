@@ -5,22 +5,22 @@
 ---
 
 ## 📝 Descripción del Juego
-Pequeño prooyecto de un juego para niños que consiste en explotar globos, los cuales son de diferentes colores y diferente punteo que se iran sumando o restando dependiendo de cuales son los que se revienta durante un tiempo de 30 segundos.
+Pequeño proyecto de un juego para niños que consiste en explotar globos, los cuales son de diferentes colores y diferente punteo que se iran sumando o restando dependiendo de cuales son los que se revienta durante un tiempo de 30 segundos.
 
 ---
 
 ## 🚀 Instrucciones para Ejecutar el Proyecto
 
-Para ver un demo del proyecto puedes entrar en este link y probarlo.
+Para ver un demo del proyecto puedes entrar en este link y probarlo tu mismo.
 
 https://juanmacario.github.io/BALLOON_POP_ejercicio_React/
 
 ## Conceptos de React utilizados 
 
-Para este proyectos utilice los conceptos basicos de React los cuales son 
+Para este proyectos utilice los conceptos basicos de React los cuales son:
 
-* Conponentes funcionales
-* Estados (useStage)
+* Componentes funcionales
+* Estados (useState)
 * Props
 * Renderizado condicionales
 * Manejo de eventos
@@ -30,26 +30,26 @@ Para este proyectos utilice los conceptos basicos de React los cuales son
 
 ## 🧠 Uso de Context API
 
-En este proyecto se utilize **Context API** para tener toda la logica del juego en un solo archivo y evitar el *prop drilling* (la práctica de pasar props a través de múltiples componentes intermedios que no los necesitan), asi como tambien mantener más limpio los componentes.
+En este proyecto se utilize **Context API** para tener toda la lógica del juego en un solo archivo y evitar el *prop drilling* (la práctica de pasar props a través de múltiples componentes intermedios que no los necesitan), asi como tambien mantener más limpio los componentes.
 
 ### ¿Cómo se implementó?
-1. **Creación del Contexto (`JuegoContext`):** Cree un contexto utilizando la libreria de React useContext para tener un contexto de toda la parte logica del porgrama y evitar el prop drillong.
+1. **Creación del Contexto (`JuegoContext`):** Cree un contexto utilizando la libreria de React useContext para tener un contexto de toda la parte logica del porgrama y evitar el prop drilling.
 2. **Proveedor de Estado (`JurgoProvider`):** Este componente envuelve a toda la aplicación en el archivo principal, dandoles las funciones de actualización (como `reiniciarJuego` o `sumarPuntaje`) a todos los niveles de la interfaz.
-3. **Consumo del Estado (`useContext`):** Componentes individuales como el marcador, las tarjetas del tablero y el menú final consumen directamente la información que necesitan usando el hook `useContext(GameContext)`.
+3. **Consumo del Estado (`useContext`):** Componentes individuales como el marcador, las tarjetas del tablero y el menú final consumen directamente la información que necesitan usando el hook `useContext(JuegoContext)`.
 
 > **Ventaja principal:** Esto permitió que la interfaz visual sea modular y limpia, separando por completo la lógica del juego Y el renderizado de los componentes.
 
 ## Dificultad principal encontrada
 
-La problematica mas grandes que tuve desde el pricipio de la elaboracion del proyecto fue el como iba a idicar a cada globo su tiempo en pantalla y cuando desaparecer si este no se preciona, así mismo el de cancelar su tiempo en pantalla si este es precionado.
+La problemática más grandes que tuve desde el pricipio de la elaboracion del proyecto fue el como iba a idicar a cada globo su tiempo en pantalla y cuando desaparecer si este no se preciona, así mismo el de cancelar su tiempo en pantalla si este es precionado.
 
-A diferencia del resto de los reglamentos y acciones deberia de realizar el proyecto como decidir de forma aleatoria su aparecion, suma de puntos dependiendo el color o el uso del context para mantener codigo limpio,el problema o la dificultad más dificil que me enfrente fue justamente el programar cada globo y su tiempo en pantalla, luego de pensar por mucho tiempo, encontre una solucion que a mi opinion es bastante buena.
+A diferencia del resto de los reglamentos y acciones que deberia de realizar el proyecto como decidir de forma aleatoria donde aparecer, suma de puntos dependiendo el color o el uso del context para mantener codigo limpio,el problema o la dificultad más dificil que me enfrente fue justamente el programar cada globo y su tiempo en pantalla, luego de pensar por mucho tiempo, encontre una solucion que a mi opinion es bastante buena.
 
 ## Explicacion de resolucion de la dificultad encontrada
 
-Recordando los conceptos basicos de Programacion Orienta a Objetos (POO), decidi que cada globo se trataria como un objeto con su color, estado, identificador unico y dos funciones adicionles para programar su tiempo en pantalla como la cancelacion de su tiempo en pantalla si este se precionado.
+Recordando los conceptos básicos de Programacion Orienta a Objetos (POO), decidi que cada globo se trataria como un objeto con su color, estado, identificador único y dos funciones adicionles para programar su tiempo en pantalla como la cancelacion de su tiempo en pantalla si este se precionado.
 
-Con esto logre de forma sencilla que cada globo puediera tener un tiempo determinado en pantalla asi como su desaparicion y cancelacion automatica de este explotan el globo.
+Con esto logre de forma sencilla que cada globo puediera tener un tiempo determinado en pantalla así como su desaparicion y cancelacion automática si explotan el globo.
 
 ## Ventana de Inicio de Partida
 ![Captura de pantalla del juego](./public/Captura%20desde%202026-07-16%2016-26-33.png)
